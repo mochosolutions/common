@@ -1,21 +1,23 @@
 {
   "name": "@mocho/common",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "",
   "main": "./build/index.js",
   "types": "./build/index.d.ts",
   "files": [
-    "build/**/*"
+    "build/**/*",
+    "docs/exports.json"
   ],
   "publishConfig": {
     "registry": "https://mocho-127168571259.d.codeartifact.us-east-1.amazonaws.com/npm/mocho/"
   },
   "scripts": {
     "clean": "del ./build/*",
-    "build": "npm run clean && tsc",
+    "build": "npm run clean && tsc && node scripts/generateExportManifest.cjs",
     "pub": "npm test && npm run build && npm publish",
     "test": "jest",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "manifest": "node scripts/generateExportManifest.cjs"
   },
   "keywords": [],
   "author": "",

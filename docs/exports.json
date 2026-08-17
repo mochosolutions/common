@@ -1,0 +1,329 @@
+{
+  "name": "@mocho/common",
+  "version": "1.2.1",
+  "generatedFrom": [
+    {
+      "subpath": ".",
+      "types": "./build/index.d.ts"
+    }
+  ],
+  "subpaths": {
+    ".": [
+      {
+        "name": "BadRequestError",
+        "kind": "class",
+        "typeOnly": false
+      },
+      {
+        "name": "BaseDomainEvent",
+        "kind": "type",
+        "typeOnly": true
+      },
+      {
+        "name": "batchDeleteCatalog",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "createCatalogObject",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "createChildLogger",
+        "kind": "function",
+        "typeOnly": false
+      },
+      {
+        "name": "createJsonFile",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "createLogger",
+        "kind": "function",
+        "typeOnly": false
+      },
+      {
+        "name": "createUniqueUUID",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "currentUser",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "CustomError",
+        "kind": "class",
+        "typeOnly": false
+      },
+      {
+        "name": "DatabaseConnectionError",
+        "kind": "class",
+        "typeOnly": false
+      },
+      {
+        "name": "DEFAULT_LOGGER_CONFIG",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "deleteAllCatalogItems",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "DomainEvent",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "downloadImageAsBlob",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "errorHandler",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "Event",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "EventDispatcherPort",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "EventHandler",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "getS3Client",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "getUserClient",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "Image",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "ImageJobData",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "ImageMatchObj",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "ImageObj",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "isDomainEvent",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "JobCompleteEvent",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "JobCreatedEvent",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "JobFailedEvent",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "JobProgressEvent",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "listCatalogItems",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "Listener",
+        "kind": "class",
+        "typeOnly": false
+      },
+      {
+        "name": "listObjectNames",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "Logger",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "LoggerConfig",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "LoggerPort",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "LogMeta",
+        "kind": "type",
+        "typeOnly": true
+      },
+      {
+        "name": "makeRequestsInBatches",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "MatchedResult",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "NormalizedItems",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "NormalizedVariants",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "normalizeName",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "NotAuthorizedError",
+        "kind": "class",
+        "typeOnly": false
+      },
+      {
+        "name": "NotFoundError",
+        "kind": "class",
+        "typeOnly": false
+      },
+      {
+        "name": "processNumber",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "Publisher",
+        "kind": "class",
+        "typeOnly": false
+      },
+      {
+        "name": "rabbitMQWrapper",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "RateLimiter",
+        "kind": "class",
+        "typeOnly": false
+      },
+      {
+        "name": "readFileAsync",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "redisClient",
+        "kind": "class",
+        "typeOnly": false
+      },
+      {
+        "name": "RedisDatabaseConnectionError",
+        "kind": "class",
+        "typeOnly": false
+      },
+      {
+        "name": "requireAuth",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "s3Cleanup",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "Subjects",
+        "kind": "enum",
+        "typeOnly": false
+      },
+      {
+        "name": "SystemEvent",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "UnmatchedItem",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "updatedMatchImagesToItems",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "uploadDataToS3",
+        "kind": "function",
+        "typeOnly": false
+      },
+      {
+        "name": "uploadImageToSquare",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "uploadProductsToSquare",
+        "kind": "const",
+        "typeOnly": false
+      },
+      {
+        "name": "UploadStatus",
+        "kind": "enum",
+        "typeOnly": false
+      },
+      {
+        "name": "UserPayload",
+        "kind": "interface",
+        "typeOnly": true
+      },
+      {
+        "name": "validateRequest",
+        "kind": "const",
+        "typeOnly": false
+      }
+    ]
+  }
+}
