@@ -1,7 +1,7 @@
 // Listener.ts
 import { Channel, ConsumeMessage, Options } from 'amqplib';
 import { Event } from './events';
-import { rabbitMQWrapper } from './RabbitMQWrapper';
+import { getRabbitMQWrapper } from './RabbitMQWrapper';
 
 interface ListenerOptions {
     queueOptions?: Options.AssertQueue;
@@ -20,14 +20,14 @@ interface ListenerOptions {
     constructor(exchangeName: string, options: ListenerOptions = {}) {
       this.exchangeName = exchangeName;
       this.options = options;
-      this.channel = rabbitMQWrapper.channel;
+      this.channel = getRabbitMQWrapper().channel;
     }
   
     async listen(): Promise<void> {
       // Assert the queue with specified options (default: durable)
 
       const queueOptions = { 
-        ...rabbitMQWrapper.defaultQueueOptions, 
+        ...getRabbitMQWrapper().defaultQueueOptions, 
         ...this.options.queueOptions 
       };
 

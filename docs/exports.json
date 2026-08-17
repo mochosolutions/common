@@ -1,6 +1,6 @@
 {
   "name": "@mocho/common",
-  "version": "1.2.1",
+  "version": "2.0.0",
   "generatedFrom": [
     {
       "subpath": ".",
@@ -103,6 +103,11 @@
         "name": "EventHandler",
         "kind": "interface",
         "typeOnly": true
+      },
+      {
+        "name": "getRabbitMQWrapper",
+        "kind": "const",
+        "typeOnly": false
       },
       {
         "name": "getS3Client",
@@ -240,8 +245,8 @@
         "typeOnly": false
       },
       {
-        "name": "rabbitMQWrapper",
-        "kind": "const",
+        "name": "RabbitMQWrapper",
+        "kind": "class",
         "typeOnly": false
       },
       {

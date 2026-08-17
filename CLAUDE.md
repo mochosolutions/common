@@ -219,7 +219,8 @@ their own payload shape.
 | `ImageObj` | `interface { fileName; itemId; formattedName?; caption? }` |
 | `Publisher<T extends Event>` | `abstract class`; `constructor(exchangeName: string, publishOptions?: Options.Publish)`; `abstract subject: string`; `publish(data: T['data']): Promise<void>` |
 | `Listener<T extends Event>` | `abstract class`; `constructor(exchangeName: string, options?: { queueOptions?, consumeOptions? })`; `abstract subject`, `queueGroupName`, `onMessage(data, msg)`; `listen(): Promise<void>` (auto-acks) |
-| `rabbitMQWrapper` | **Pre-constructed singleton instance** (not the class). `connect()`, `close()`, `channel` getter (throws if not connected), `defaultQueueOptions` |
+| `RabbitMQWrapper` | `class`; `constructor(config, urls)`; `connect()`, `close()`, `channel` getter (throws if not connected), `defaultQueueOptions`. Its constructor registers `SIGINT`/`SIGTERM` handlers that `process.exit()` — construct it only in a process that wants that |
+| `getRabbitMQWrapper()` | Lazy accessor for the shared instance (exchange `event_bus_exchange`, URL `amqp://emerald-cdw-rabbitmq`). Constructs on **first call**, not at import. Replaced the `rabbitMQWrapper` singleton removed in 2.0.0 |
 | `RateLimiter` | `class`; `checkAndThrottle(key: string, maxRequests: number): Promise<boolean>` (60s window via Redis `INCR`/`EXPIRE`), `resetThrottle(key: string): Promise<void>` |
 
 Not exported: `MiddlewareManager` / `MiddlewareFn` (`events/MiddlewareManager.ts`)
@@ -266,14 +267,12 @@ in the file is commented out. Apps supply their own `ValidatorMap` to
 
 ## Gotchas (verified against source — save yourself the debugging)
 
-- **Importing this package has module-load side effects.** `events/RabbitMQWrapper.ts`
-  constructs a `rabbitMQWrapper` **singleton at import time**, hard-coded to
-  exchange `event_bus_exchange` and URL `amqp://emerald-cdw-rabbitmq`, and its
-  constructor registers `process.on('SIGINT')` / `process.on('SIGTERM')`
-  handlers that call `process.exit()`. Because `index.ts` re-exports it, this
-  happens even in an app that only wanted `BadRequestError`. It does not connect
-  until `connect()` is called, but the signal handlers are live. Consider this a
-  known defect, not a pattern to copy.
+- **The RabbitMQ import side effect is fixed as of 2.0.0.** `events/RabbitMQWrapper.ts`
+  used to construct a `rabbitMQWrapper` singleton at import time, whose constructor
+  registered `process.on('SIGINT')` / `process.on('SIGTERM')` handlers calling
+  `process.exit()` — in every app that only wanted `BadRequestError`. The instance is
+  now created on demand by `getRabbitMQWrapper()`. `src/__tests__/importSideEffects.test.ts`
+  guards the regression: importing the root barrel must not add signal listeners.
 - **`squareCatalogHelper.ts` calls `dotenv.config()` at module load**, also
   reached through the root barrel.
 - **`currentUser` builds its JWKS client at module load** from `AWS_REGION` and

@@ -1,6 +1,6 @@
 // Publisher.ts
 import { Channel, Options } from 'amqplib';
-import { rabbitMQWrapper } from './RabbitMQWrapper';
+import { getRabbitMQWrapper } from './RabbitMQWrapper';
 import { Event } from './events';
 
 
@@ -16,7 +16,7 @@ export abstract class Publisher<T extends Event> {
 
   async publish(data: T['data']): Promise<void> {
     const message = JSON.stringify(data);
-    const channel = rabbitMQWrapper.channel;
+    const channel = getRabbitMQWrapper().channel;
 
     channel.publish(this.exchangeName, this.subject, Buffer.from(message), this.publishOptions);
     console.log(`Event published to exchange "${this.exchangeName}" with routing key "${this.subject}" and data:`, data);

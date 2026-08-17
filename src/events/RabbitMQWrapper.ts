@@ -10,7 +10,7 @@ interface RabbitMQConfig {
 }
 
 
-class RabbitMQWrapper {
+export class RabbitMQWrapper {
   private _connection?: Connection;
   private _channel?: Channel;
   private config: RabbitMQConfig;
@@ -100,8 +100,25 @@ class RabbitMQWrapper {
   }
 }
 
-export const rabbitMQWrapper = new RabbitMQWrapper({
-  exchangeName: 'event_bus_exchange',
-  exchangeType: 'topic',
-  
-}, ["amqp://emerald-cdw-rabbitmq"]);
+let instance: RabbitMQWrapper | undefined;
+
+/**
+ * Lazily constructs the shared wrapper on first use.
+ *
+ * This used to be a module-level `new RabbitMQWrapper(...)`, which meant that merely importing
+ * `@mocho/common` (a CommonJS package, so no tree-shaking) constructed a RabbitMQ client and
+ * installed `SIGINT`/`SIGTERM` handlers that call `process.exit()` in every consuming process.
+ * Constructing on demand keeps the import side-effect free.
+ */
+export const getRabbitMQWrapper = (): RabbitMQWrapper => {
+  if (!instance) {
+    instance = new RabbitMQWrapper(
+      {
+        exchangeName: 'event_bus_exchange',
+        exchangeType: 'topic',
+      },
+      ['amqp://emerald-cdw-rabbitmq']
+    );
+  }
+  return instance;
+};
