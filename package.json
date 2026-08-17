@@ -1,6 +1,6 @@
 {
   "name": "@mocho/common",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "",
   "main": "./build/index.js",
   "types": "./build/index.d.ts",
@@ -13,16 +13,21 @@
   "scripts": {
     "clean": "del ./build/*",
     "build": "npm run clean && tsc",
-    "pub": "npm run build && npm publish"
+    "pub": "npm test && npm run build && npm publish",
+    "test": "jest",
+    "test:coverage": "jest --coverage"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "@types/amqplib": "^0.10.5",
+    "@types/jest": "^29.5.14",
     "@types/lodash": "^4.17.13",
     "@types/multer": "^1.4.12",
     "del-cli": "^4.0.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.4.12",
     "typescript": "^4.9.5"
   },
   "dependencies": {
