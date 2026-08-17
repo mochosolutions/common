@@ -20,7 +20,7 @@ import { NotFoundError, LoggerPort, DomainEvent } from '@mocho/common';
 ### Errors (`src/errors`)
 Typed error classes extending `CustomError` (each carries `statusCode` + `serializeErrors()`):
 `CustomError`, `BadRequestError`, `NotFoundError`, `NotAuthorizedError`,
-`DatabaseConnectionError`, `RequestValidationError`.
+`DatabaseConnectionError`, `RedisDatabaseConnectionError`.
 
 ```ts
 import { BadRequestError } from '@mocho/common';

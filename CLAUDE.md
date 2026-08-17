@@ -108,10 +108,11 @@ Notes:
 - Every subclass calls `Object.setPrototypeOf(this, X.prototype)` — required for
   `instanceof` to survive the ES5 compile target. **Any new subclass must do the
   same**, or `errorHandler`'s `err instanceof CustomError` check will miss it and
-  the response will silently degrade to a generic 400.
-- `RequestValidationError` **does not exist.** `errors/request-validation-error.ts`
-  is re-exported from `index.ts` but its entire class body is commented out, so
-  the module exports nothing. The README claims otherwise — the README is wrong.
+  the response will silently degrade to a generic 500.
+- `RequestValidationError` was **deleted in 2.1.0**. The file existed with its
+  entire class body commented out, and `index.ts` re-exported it — so importing
+  the name yielded `undefined`. Nothing could have consumed it. Apps needing one
+  declare their own (see `RequestValidationError` in the API's `src/shared/errors`).
 
 ### ⚠ `NotFoundError` — in flight; source and published package disagree
 
@@ -166,7 +167,7 @@ See the table above. Exported: `CustomError`, `BadRequestError`,
 
 | Export | Signature | When to use |
 |---|---|---|
-| `errorHandler` | `(err: Error, req, res, next) => void` | Mount **last**. Maps `CustomError` → `status(err.statusCode).send({ errors: err.serializeErrors() })`. Anything else falls through to `console.error` + **HTTP 400** `{ errors: [{ message: 'Something went wrong' }] }` — note it is 400, not 500, for unknown errors. |
+| `errorHandler` | `(err: Error, req, res, next) => void` | Mount **last**. Maps `CustomError` → `status(err.statusCode).send({ errors: err.serializeErrors() })`. Anything else falls through to `console.error` + **HTTP 500** `{ errors: [{ message: 'Something went wrong' }] }`. |
 | `requireAuth` | `(req, res, next) => void` | Throws `NotAuthorizedError` when `req.currentUser` is absent. Requires `currentUser` (or an equivalent populator) to have run first. |
 | `currentUser` | `(req, res, next) => void` | Verifies a Cognito RS256 JWT from the `authorization` header via JWKS and populates `req.currentUser`. **Never throws** — an invalid token just leaves `currentUser` unset. See gotchas: env-dependent at module load, and it `console.log`s. |
 | `UserPayload` | `interface { id: string; email: string; sub: string; role: string }` | The shape attached to `req.currentUser`. The module also declares the `Express.Request.currentUser?` global augmentation — importing anything from this package brings that augmentation with it. |
@@ -285,8 +286,9 @@ in the file is commented out. Apps supply their own `ValidatorMap` to
   inside an `async` handler, which Express 4 does **not** route to `errorHandler`
   (it surfaces as an unhandled rejection). Do not adopt it in new routes without
   fixing both.
-- **`errorHandler` maps unknown errors to 400, not 500.** A genuine server fault
-  is reported to clients as a client error.
+- **`errorHandler` still logs via `console.error`.** Routing it through
+  `LoggerPort` would change the middleware's signature, so it is left alone;
+  the unknown-error status itself was corrected to 500 in 2.1.0.
 - **`console.*` is used throughout the legacy code** (`errorHandler`,
   `currentUser`, `Listener`, `Publisher`, `redisClient`, the S3 and JSON helpers)
   despite `LoggerPort` living in this same package. New code injects
@@ -294,10 +296,9 @@ in the file is commented out. Apps supply their own `ValidatorMap` to
 - **`ES5` compile target.** This is why every error subclass needs
   `Object.setPrototypeOf`. It also means downlevelled iteration semantics —
   don't assume ES2015+ runtime behaviour from the emitted output.
-- **The README's export list is out of date.** It advertises
-  `RequestValidationError` (does not exist) and omits
-  `RedisDatabaseConnectionError`, `createLogger`, and the `Logger` family. This
-  file is authoritative; fix the README when you touch it.
+- **The README's export list is incomplete.** Its error list was corrected in
+  2.1.0, but it still omits `createLogger` and the `Logger` family. This file is
+  authoritative; fix the README when you touch it.
 
 ---
 
