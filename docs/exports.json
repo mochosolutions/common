@@ -1,6 +1,6 @@
 {
   "name": "@mocho/common",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "generatedFrom": [
     {
       "subpath": ".",
@@ -10,324 +10,221 @@
   "subpaths": {
     ".": [
       {
+        "name": "ApiErrorItem",
+        "kind": "interface",
+        "typeOnly": true,
+        "summary": "One entry in the `{ errors: [...] }` HTTP body.",
+        "status": "stable"
+      },
+      {
+        "name": "BadGatewayError",
+        "kind": "class",
+        "typeOnly": false,
+        "summary": "An upstream service the request depends on failed or answered unusably.",
+        "status": "stable"
+      },
+      {
         "name": "BadRequestError",
         "kind": "class",
-        "typeOnly": false
+        "typeOnly": false,
+        "summary": "The request was malformed, or failed a check that is not per-field.",
+        "status": "stable"
       },
       {
         "name": "BaseDomainEvent",
         "kind": "type",
-        "typeOnly": true
+        "typeOnly": true,
+        "summary": "Alias for DomainEvent for semantic clarity BaseDomainEvent is the same as DomainEvent - use whichever is more descriptive in context.",
+        "status": "stable"
       },
       {
-        "name": "batchDeleteCatalog",
-        "kind": "const",
-        "typeOnly": false
-      },
-      {
-        "name": "createCatalogObject",
-        "kind": "const",
-        "typeOnly": false
+        "name": "ConflictError",
+        "kind": "class",
+        "typeOnly": false,
+        "summary": "The request conflicts with existing state — a duplicate, or a transition the current state does not allow.",
+        "status": "stable"
       },
       {
         "name": "createChildLogger",
         "kind": "function",
-        "typeOnly": false
-      },
-      {
-        "name": "createJsonFile",
-        "kind": "const",
-        "typeOnly": false
+        "typeOnly": false,
+        "summary": "Creates a child logger with additional context Useful for request-scoped logging with correlation IDs",
+        "status": "stable"
       },
       {
         "name": "createLogger",
         "kind": "function",
-        "typeOnly": false
-      },
-      {
-        "name": "createUniqueUUID",
-        "kind": "const",
-        "typeOnly": false
-      },
-      {
-        "name": "currentUser",
-        "kind": "const",
-        "typeOnly": false
+        "typeOnly": false,
+        "summary": "Creates a configured Winston logger instance",
+        "status": "stable"
       },
       {
         "name": "CustomError",
         "kind": "class",
-        "typeOnly": false
+        "typeOnly": false,
+        "summary": "The base every Mocho error extends, in this package and in the apps.",
+        "status": "stable"
+      },
+      {
+        "name": "CustomErrorOptions",
+        "kind": "interface",
+        "typeOnly": true,
+        "summary": "Per-throw overrides.",
+        "status": "stable"
       },
       {
         "name": "DatabaseConnectionError",
         "kind": "class",
-        "typeOnly": false
+        "typeOnly": false,
+        "summary": "The primary datastore could not be reached.",
+        "status": "stable"
       },
       {
         "name": "DEFAULT_LOGGER_CONFIG",
         "kind": "const",
-        "typeOnly": false
-      },
-      {
-        "name": "deleteAllCatalogItems",
-        "kind": "const",
-        "typeOnly": false
+        "typeOnly": false,
+        "summary": "Default configuration values",
+        "status": "stable"
       },
       {
         "name": "DomainEvent",
         "kind": "interface",
-        "typeOnly": true
+        "typeOnly": true,
+        "summary": "Domain event interface for tenant-scoped events All domain events MUST include organizationId to ensure tenant isolation during event dispatch, retry, and dead letter handling.",
+        "status": "stable"
       },
       {
-        "name": "downloadImageAsBlob",
-        "kind": "const",
-        "typeOnly": false
+        "name": "ErrorCode",
+        "kind": "type",
+        "typeOnly": true,
+        "summary": "Every code currently registered.",
+        "status": "stable"
       },
       {
-        "name": "errorHandler",
-        "kind": "const",
-        "typeOnly": false
-      },
-      {
-        "name": "Event",
+        "name": "ErrorCodeRegistry",
         "kind": "interface",
-        "typeOnly": true
+        "typeOnly": true,
+        "summary": "The machine-readable error codes every Mocho backend shares.",
+        "status": "stable"
       },
       {
         "name": "EventDispatcherPort",
         "kind": "interface",
-        "typeOnly": true
+        "typeOnly": true,
+        "summary": "Event dispatcher port interface Dispatches domain events to registered handlers.",
+        "status": "stable"
       },
       {
         "name": "EventHandler",
         "kind": "interface",
-        "typeOnly": true
+        "typeOnly": true,
+        "summary": "Event handler interface Handlers declare which event types they handle and provide a handle method to process those events.",
+        "status": "stable"
       },
       {
-        "name": "getRabbitMQWrapper",
-        "kind": "const",
-        "typeOnly": false
+        "name": "ForbiddenError",
+        "kind": "class",
+        "typeOnly": false,
+        "summary": "Credentials are valid, but they do not permit this.",
+        "status": "stable"
       },
       {
-        "name": "getS3Client",
-        "kind": "const",
-        "typeOnly": false
+        "name": "GoneError",
+        "kind": "class",
+        "typeOnly": false,
+        "summary": "The thing existed and is permanently gone — an expired invite, a deleted record.",
+        "status": "stable"
       },
       {
-        "name": "getUserClient",
-        "kind": "const",
-        "typeOnly": false
-      },
-      {
-        "name": "Image",
-        "kind": "interface",
-        "typeOnly": true
-      },
-      {
-        "name": "ImageJobData",
-        "kind": "interface",
-        "typeOnly": true
-      },
-      {
-        "name": "ImageMatchObj",
-        "kind": "interface",
-        "typeOnly": true
-      },
-      {
-        "name": "ImageObj",
-        "kind": "interface",
-        "typeOnly": true
+        "name": "InternalServerError",
+        "kind": "class",
+        "typeOnly": false,
+        "summary": "The server failed for a reason the caller cannot act on.",
+        "status": "stable"
       },
       {
         "name": "isDomainEvent",
         "kind": "const",
-        "typeOnly": false
-      },
-      {
-        "name": "JobCompleteEvent",
-        "kind": "interface",
-        "typeOnly": true
-      },
-      {
-        "name": "JobCreatedEvent",
-        "kind": "interface",
-        "typeOnly": true
-      },
-      {
-        "name": "JobFailedEvent",
-        "kind": "interface",
-        "typeOnly": true
-      },
-      {
-        "name": "JobProgressEvent",
-        "kind": "interface",
-        "typeOnly": true
-      },
-      {
-        "name": "listCatalogItems",
-        "kind": "const",
-        "typeOnly": false
-      },
-      {
-        "name": "Listener",
-        "kind": "class",
-        "typeOnly": false
-      },
-      {
-        "name": "listObjectNames",
-        "kind": "const",
-        "typeOnly": false
+        "typeOnly": false,
+        "summary": "Type guard to check if an event is a tenant-scoped DomainEvent",
+        "status": "stable"
       },
       {
         "name": "Logger",
         "kind": "interface",
-        "typeOnly": true
+        "typeOnly": true,
+        "summary": "Logger interface for dependency injection Extends LoggerPort with debug, since Winston-backed implementations support it",
+        "status": "stable"
       },
       {
         "name": "LoggerConfig",
         "kind": "interface",
-        "typeOnly": true
+        "typeOnly": true,
+        "summary": "Configuration options for logger factory",
+        "status": "stable"
       },
       {
         "name": "LoggerPort",
         "kind": "interface",
-        "typeOnly": true
+        "typeOnly": true,
+        "summary": "Injected logger.",
+        "status": "stable"
       },
       {
         "name": "LogMeta",
         "kind": "type",
-        "typeOnly": true
-      },
-      {
-        "name": "makeRequestsInBatches",
-        "kind": "const",
-        "typeOnly": false
-      },
-      {
-        "name": "MatchedResult",
-        "kind": "interface",
-        "typeOnly": true
-      },
-      {
-        "name": "NormalizedItems",
-        "kind": "interface",
-        "typeOnly": true
-      },
-      {
-        "name": "NormalizedVariants",
-        "kind": "interface",
-        "typeOnly": true
-      },
-      {
-        "name": "normalizeName",
-        "kind": "const",
-        "typeOnly": false
-      },
-      {
-        "name": "NotAuthorizedError",
-        "kind": "class",
-        "typeOnly": false
+        "typeOnly": true,
+        "summary": "Log metadata that can be attached to any log entry",
+        "status": "stable"
       },
       {
         "name": "NotFoundError",
         "kind": "class",
-        "typeOnly": false
-      },
-      {
-        "name": "processNumber",
-        "kind": "const",
-        "typeOnly": false
-      },
-      {
-        "name": "Publisher",
-        "kind": "class",
-        "typeOnly": false
-      },
-      {
-        "name": "RabbitMQWrapper",
-        "kind": "class",
-        "typeOnly": false
-      },
-      {
-        "name": "RateLimiter",
-        "kind": "class",
-        "typeOnly": false
-      },
-      {
-        "name": "readFileAsync",
-        "kind": "const",
-        "typeOnly": false
-      },
-      {
-        "name": "redisClient",
-        "kind": "class",
-        "typeOnly": false
+        "typeOnly": false,
+        "summary": "The addressed thing does not exist, or the caller may not know that it does.",
+        "status": "stable"
       },
       {
         "name": "RedisDatabaseConnectionError",
         "kind": "class",
-        "typeOnly": false
-      },
-      {
-        "name": "requireAuth",
-        "kind": "const",
-        "typeOnly": false
-      },
-      {
-        "name": "s3Cleanup",
-        "kind": "const",
-        "typeOnly": false
-      },
-      {
-        "name": "Subjects",
-        "kind": "enum",
-        "typeOnly": false
+        "typeOnly": false,
+        "summary": "Redis could not be reached.",
+        "status": "stable"
       },
       {
         "name": "SystemEvent",
         "kind": "interface",
-        "typeOnly": true
+        "typeOnly": true,
+        "summary": "System event interface for non-tenant-scoped events System events are for infrastructure or system-level events that are not scoped to a specific tenant/organization.",
+        "status": "stable"
       },
       {
-        "name": "UnmatchedItem",
+        "name": "TooManyRequestsError",
+        "kind": "class",
+        "typeOnly": false,
+        "summary": "The caller exceeded a rate or plan limit and should back off.",
+        "status": "stable"
+      },
+      {
+        "name": "UnauthorizedError",
+        "kind": "class",
+        "typeOnly": false,
+        "summary": "No usable credentials.",
+        "status": "stable"
+      },
+      {
+        "name": "ValidationFailedError",
+        "kind": "class",
+        "typeOnly": false,
+        "summary": "Input failed per-field validation.",
+        "status": "stable"
+      },
+      {
+        "name": "ValidationFailure",
         "kind": "interface",
-        "typeOnly": true
-      },
-      {
-        "name": "updatedMatchImagesToItems",
-        "kind": "const",
-        "typeOnly": false
-      },
-      {
-        "name": "uploadDataToS3",
-        "kind": "function",
-        "typeOnly": false
-      },
-      {
-        "name": "uploadImageToSquare",
-        "kind": "const",
-        "typeOnly": false
-      },
-      {
-        "name": "uploadProductsToSquare",
-        "kind": "const",
-        "typeOnly": false
-      },
-      {
-        "name": "UploadStatus",
-        "kind": "enum",
-        "typeOnly": false
-      },
-      {
-        "name": "UserPayload",
-        "kind": "interface",
-        "typeOnly": true
-      },
-      {
-        "name": "validateRequest",
-        "kind": "const",
-        "typeOnly": false
+        "typeOnly": true,
+        "summary": "One rejected input.",
+        "status": "stable"
       }
     ]
   }
