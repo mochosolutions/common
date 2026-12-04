@@ -4,7 +4,8 @@
  */
 
 import winston from 'winston';
-import CloudWatchTransport from 'winston-aws-cloudwatch';
+import WinstonCloudWatch from 'winston-cloudwatch';
+import { formatCloudWatchLine } from './cloudwatch-line';
 import type { LoggerPort } from './logger-port';
 
 /**
@@ -87,23 +88,16 @@ export function createLogger(config: LoggerConfig = {}): Logger {
 
   // Add CloudWatch transport in production when log group is configured
   if (isProduction && cloudwatchLogGroup) {
+    // AWS SDK v3 underneath. The log group is made by Terraform, so the transport never creates
+    // one (`ensureLogGroup: false`); it only lists, creates and writes to its stream, which is all
+    // the apps' IAM users allow (logs:DescribeLogStreams, logs:CreateLogStream, logs:PutLogEvents).
     transports.push(
-      new CloudWatchTransport({
+      new WinstonCloudWatch({
         logGroupName: cloudwatchLogGroup,
         logStreamName: `api-${new Date().toISOString().split('T')[0]}`,
-        createLogGroup: false,
-        createLogStream: true,
-        awsConfig: {
-          region: awsRegion,
-        },
-        formatLog: (item: { level: string; message: string; meta: Record<string, unknown> }) =>
-          JSON.stringify({
-            level: item.level,
-            message: item.message,
-            timestamp: new Date().toISOString(),
-            app: appName,
-            ...item.meta,
-          }),
+        ensureLogGroup: false,
+        awsRegion,
+        messageFormatter: (entry) => formatCloudWatchLine(entry, appName),
       })
     );
   }
