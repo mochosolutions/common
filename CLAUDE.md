@@ -29,8 +29,9 @@ It IS:
   extends `CustomError` from here.
 - The home of the framework-free **ports** shared across apps (`LoggerPort`,
   `EventDispatcherPort`, `EventHandler`, `DomainEvent`).
-- **Framework-free as of 3.0.0.** Its only runtime dependencies are `winston` and
-  `winston-aws-cloudwatch`. No express, no amqplib, no redis, no AWS SDK.
+- **Framework-free as of 3.0.0.** Its only runtime dependencies are `winston`,
+  `winston-cloudwatch` and the one AWS SDK v3 client it needs (`@aws-sdk/client-cloudwatch-logs`, since
+  3.1.0; before that `winston-aws-cloudwatch` pulled in the whole aws-sdk v2). No express, no amqplib, no redis.
 
 It IS NOT:
 - A home for app domain logic, Prisma, org/tenant rules, or route handlers.
@@ -186,7 +187,7 @@ exported from a barrel every Mocho backend imports.
 | `LogMeta` | `type Record<string, unknown>` | Metadata bag on any log call. |
 | `LoggerConfig` | `{ level?, appName?, environment?, cloudwatchLogGroup?, awsRegion?, labels? }` | Input to `createLogger`. |
 | `DEFAULT_LOGGER_CONFIG` | `Required<LoggerConfig>` | Defaults: `info` / `mocho-api` / `development` / `''` / `us-east-1` / `{}`. |
-| `createLogger` | `(config?: LoggerConfig) => Logger` | **Composition root only.** Console transport always; CloudWatch transport added only when `environment === 'production'` **and** `cloudwatchLogGroup` is set. Pretty console in dev, JSON in prod. |
+| `createLogger` | `(config?: LoggerConfig) => Logger` | **Composition root only.** Console transport always; CloudWatch transport added only when `environment === 'production'` **and** `cloudwatchLogGroup` is set; it never creates the log group, and each line is the JSON from `src/logging/cloudwatch-line.ts`, whose top-level `level`/`message` fields the apps' CloudWatch alarms match on. Pretty console in dev, JSON in prod. |
 | `createChildLogger` | `(parent: Logger, defaultMeta: Record<string, unknown>) => Logger` | Request-scoped logging with a correlation ID. Uses Winston's `child()` when present, else wraps with merged meta. |
 
 `createLogger` / `createChildLogger` are declared with `function`, not the
