@@ -38,6 +38,13 @@
         "status": "stable"
       },
       {
+        "name": "closeLogger",
+        "kind": "const",
+        "typeOnly": false,
+        "summary": "Sends the logger's buffered CloudWatch lines and stops its upload timer, so a one-shot process (a migration, a seed) can exit.",
+        "status": "stable"
+      },
+      {
         "name": "ConflictError",
         "kind": "class",
         "typeOnly": false,

@@ -108,8 +108,42 @@ export function createLogger(config: LoggerConfig = {}): Logger {
     transports,
   });
 
+  const cloudWatch = transports.find((transport) => transport instanceof WinstonCloudWatch);
+  if (cloudWatch instanceof WinstonCloudWatch) {
+    cloudWatchTransports.set(logger, cloudWatch);
+  }
+
   return logger;
 }
+
+/**
+ * The CloudWatch transport of each logger `createLogger` made. The transport starts an upload
+ * timer with its first log line and keeps it until `kthxbye`, so a process that logged anything
+ * cannot exit on its own until `closeLogger` runs.
+ */
+const cloudWatchTransports = new WeakMap<Logger, WinstonCloudWatch>();
+
+/**
+ * Sends the logger's buffered CloudWatch lines and stops its upload timer, so a one-shot process
+ * (a migration, a seed) can exit. Pass the logger `createLogger` returned, not a child. Never
+ * rejects: a failed upload is reported on stderr and the timer is stopped either way. A logger with
+ * no CloudWatch transport, or one already closed, resolves at once.
+ */
+export const closeLogger = (logger: Logger): Promise<void> => {
+  const cloudWatch = cloudWatchTransports.get(logger);
+  if (!cloudWatch) {
+    return Promise.resolve();
+  }
+  cloudWatchTransports.delete(logger);
+  return new Promise((resolve) => {
+    cloudWatch.kthxbye((error) => {
+      if (error) {
+        process.stderr.write(`CloudWatch: last log lines not sent: ${error.message}\n`);
+      }
+      resolve();
+    });
+  });
+};
 
 /**
  * Creates a child logger with additional context
